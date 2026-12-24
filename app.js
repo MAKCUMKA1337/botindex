@@ -122,6 +122,7 @@
     })
       .then(async (r) => {
         const data = await r.json().catch(() => null);
+        if (r.status === 401) throw Error(data?.detail || 'Откройте приложение из Telegram');
         if (!r.ok || !data)
           throw Error(
             typeof data?.detail === 'string'
