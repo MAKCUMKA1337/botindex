@@ -113,7 +113,7 @@
     if (body !== undefined) headers['Content-Type'] = 'application/json';
     const ctl = new AbortController(),
       timeout = setTimeout(() => ctl.abort(), 20000);
-    return fetch('/api' + p, {
+    return fetch(((window.LOTUS_API_BASE || 'https://ahead-agriculture-span-starts.trycloudflare.com/api').replace(/\/+$/, '')) + p, {
       cache: 'no-store',
       signal: ctl.signal,
       method: body === undefined ? 'GET' : 'POST',
