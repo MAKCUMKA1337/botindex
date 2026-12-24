@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#21202a">
+  <title>LOTUS GAME</title>
+  <script src="https://telegram.org/js/telegram-web-app.js?65"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style id="lotus-splash-ui">
+  #lotus-splash {
+    position: fixed; inset: 0; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: radial-gradient(circle at 50% 35%, #2a1858 0%, #0d0819 72%);
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+  #lotus-splash.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  #lotus-splash .lotus-mark {
+    width: 92px; height: 92px; border-radius: 24px; object-fit: contain;
+    animation: lotusPulse 1.6s ease-in-out infinite;
+    box-shadow: 0 0 32px rgba(183, 110, 255, .45);
+  }
+  #lotus-splash .lotus-title {
+    font-weight: 800; letter-spacing: .16em; font-size: 26px; color: #fff;
+    animation: lotusRise .7s ease-out both;
+  }
+  @keyframes lotusPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+  @keyframes lotusRise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .top-brand-badge { display: flex; flex-direction: column; line-height: 1.05; }
+  .top-brand-badge .ceo-sub { font-size: 11px; opacity: .8; font-style: italic; }
+</style>
+<div id="lotus-splash" aria-hidden="true">
+  <img class="lotus-mark" src="assets/banner-cup.png" alt="LOTUS GAME">
+  <div class="lotus-title">LOTUS GAME</div>
+</div>
+<script>
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      const el = document.getElementById("lotus-splash");
+      if (el) el.classList.add("hide");
+    }, 1100);
+  });
+</script>
+  <div id="shell">
+    <header id="header">
+      <div class="browserbar">
+        <button data-do="close" class="pill" id="close">✕　Закрыть</button>
+        <span class="demo-flag" id="badge"></span>
+        <div class="pill controls">
+          <button aria-label="Свернуть" data-do="minimize" data-icon="down"></button>
+          <button aria-label="Меню" data-do="menu" data-icon="dots"></button>
+        </div>
+      </div>
+      <div class="headline">
+        <button class="logo" data-go="home">LOTUS GAME</button>
+        <button data-do="points" class="tokens" aria-label="Баллы лотоса">
+          <i class="light"></i><i class="sprite lotus"></i><span id="points">—</span>
+        </button>
+        <button class="money" data-go="wallet" aria-label="Баланс и пополнение">
+          <i class="ton"></i><span id="balance">—</span><span data-icon="plus" class="plus"></span>
+        </button>
+      </div>
+    </header>
+    <main id="stage" tabindex="-1"></main>
+    <nav id="dock" aria-label="Главное меню"></nav>
+    <div id="snow" aria-hidden="true"></div>
+    <div role="status" id="notice"></div>
+    <dialog id="modal" aria-labelledby="sheet-title"><div id="sheet"></div></dialog>
+    <div id="closed" hidden><i class="sprite lotus"></i><h2>LOTUS GAME</h2><button class="primary" data-do="resume">Открыть приложение</button></div>
+  </div>
+  <noscript>Для запуска Lotus Game включите JavaScript.</noscript>
+  <!-- PREVIEW -->
+  <script src="app.js"></script>
+</body>
+</html>
